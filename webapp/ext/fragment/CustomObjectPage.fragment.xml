@@ -1,0 +1,124 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout">
+
+  <!-- === Quick KPIs / Facts === -->
+  <VBox class="sapUiSmallMargin">
+    <Title text="Product Insights" level="H3" class="sapUiSmallMarginBottom"/>
+
+    <HBox justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+
+      <!-- Stock -->
+      <VBox class="sapUiSmallMarginEnd">
+        <Text text="Stock" design="Bold"/>
+        <ObjectNumber
+          number="{UnitsInStock}"
+          unit="in stock"
+          emphasized="true"
+          state="{= ${UnitsInStock} > 0 ? 'Success' : 'Error' }"/>
+      </VBox>
+
+      <!-- Unit Price -->
+      <VBox class="sapUiSmallMarginEnd">
+        <Text text="Unit Price" design="Bold"/>
+        <ObjectNumber
+          number="{UnitPrice}"
+          unit="USD"
+          emphasized="true"/>
+      </VBox>
+
+      <!-- Inventory Value = UnitPrice * UnitsInStock -->
+      <VBox>
+        <Text text="Inventory Value" design="Bold"/>
+        <ObjectNumber
+          number="{= (${UnitPrice} || 0) * (${UnitsInStock} || 0) }"
+          unit="USD"
+          emphasized="true"/>
+      </VBox>
+
+    </HBox>
+
+    <!-- Availability -->
+    <ObjectStatus
+      text="{= ${UnitsInStock} > 0 ? 'Available' : 'Out of Stock' }"
+      state="{= ${UnitsInStock} > 0 ? 'Success' : 'Error' }"/>
+  </VBox>
+
+  <!-- === Supplier & Category (two columns) === -->
+  <layout:Grid defaultSpan="XL6 L6 M12 S12" hSpacing="2" class="sapUiSmallMarginTop">
+
+    <!-- Supplier -->
+    <VBox class="sapUiSmallMargin" width="100%">
+      <Title text="Supplier" level="H4" class="sapUiSmallMarginBottom"/>
+      <Text text="Supplier Name" design="Bold"/>
+      <Text text="{Supplier/CompanyName}"/>
+
+      <Toolbar height="0.5rem" visible="{= !!${Supplier/CompanyName} }"/>
+      <Text text="Contact Name" design="Bold" visible="{= !!${Supplier/ContactName} }"/>
+      <Text text="{Supplier/ContactName}" visible="{= !!${Supplier/ContactName} }"/>
+
+      <Toolbar height="0.5rem" visible="{= !!${Supplier/Phone} }"/>
+      <Text text="Phone" design="Bold" visible="{= !!${Supplier/Phone} }"/>
+      <Text text="{Supplier/Phone}" visible="{= !!${Supplier/Phone} }"/>
+
+      <Toolbar height="0.5rem" visible="{= !!${Supplier/City} || !!${Supplier/Country} }"/>
+      <Text text="Location" design="Bold" visible="{= !!${Supplier/City} || !!${Supplier/Country} }"/>
+      <Text text="{= (${Supplier/City} || '') + ( ${Supplier/Country} ? ', ' + ${Supplier/Country} : '' ) }"
+            visible="{= !!${Supplier/City} || !!${Supplier/Country} }"/>
+
+      <HBox visible="{= !${Supplier/CompanyName} }" class="sapUiSmallMarginTop">
+        <Text text="No supplier information available." />
+      </HBox>
+    </VBox>
+
+    <!-- Category -->
+    <VBox class="sapUiSmallMargin" width="100%">
+      <Title text="Category" level="H4" class="sapUiSmallMarginBottom"/>
+
+      <Text text="Category Name" design="Bold"/>
+      <Text text="{Category/CategoryName}"/>
+
+      <Toolbar height="0.5rem" visible="{= !!${Category/Description} }"/>
+      <Text text="Description" design="Bold" visible="{= !!${Category/Description} }"/>
+      <Text text="{Category/Description}" visible="{= !!${Category/Description} }"/>
+
+      <HBox visible="{= !${Category/CategoryName} }" class="sapUiSmallMarginTop">
+        <Text text="No category information available." />
+      </HBox>
+    </VBox>
+
+  </layout:Grid>
+
+  <VBox class="sapUiSmallMarginTop">
+    <Title text="Recent Orders (Order Lines)" level="H4" class="sapUiSmallMarginBottom"/>
+
+    <Table items="{ path: 'Order_Details' }" growing="true" growingScrollToLoad="true">
+      <headerToolbar>
+        <OverflowToolbar>
+          <Title text="Order Lines" level="H5"/>
+          <ToolbarSpacer/>
+        </OverflowToolbar>
+      </headerToolbar>
+
+      <columns>
+        <Column width="10rem"><Text text="Order ID"/></Column>
+        <Column width="12rem"><Text text="Unit Price (USD)"/></Column>
+        <Column width="10rem"><Text text="Quantity"/></Column>
+        <Column width="12rem"><Text text="Discount (%)"/></Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{OrderID}"/>
+            <ObjectNumber number="{UnitPrice}" unit="USD"/>
+            <Text text="{Quantity}"/>
+            <Text text="{= Math.round(((${Discount} || 0) * 100)) }%"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    xmlns:core="sap.ui.core">
+
+  <smartfilterbar:ControlConfiguration
+      groupId="_BASIC"
+      key="supplierFilter"
+      label="Supplier"
+      index="1"
+      visibleInAdvancedArea="false">
+
+    <smartfilterbar:customControl>
+      <ComboBox
+        id="SupplierComboBox"
+        width="220px"
+        selectionChange=".onSupplierFilterChange"
+        selectedKey="">
+  
+        <core:Item key="" text="(All)"/>
+        <core:Item key="1" text="Supplier 1"/>
+        <core:Item key="2" text="Supplier 2"/>
+        <core:Item key="3" text="Supplier 3"/>
+      </ComboBox>
+    </smartfilterbar:customControl>
+
+  </smartfilterbar:ControlConfiguration>
+</core:FragmentDefinition>

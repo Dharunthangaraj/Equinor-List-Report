@@ -1,0 +1,3 @@
+<core:FragmentDefinitionxmlns:core="sap.ui.core"xmlns="sap.m">
+<Buttonid="btnNorthwindAction"text="View Product Details"press="handler.onCustomActionPress" />
+</core:FragmentDefinition>
